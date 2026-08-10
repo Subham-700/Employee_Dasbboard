@@ -3,8 +3,6 @@ import api from "../../api/axios";
 
 import type {
   Employee,
-  EmployeeResponse,
-  EmployeesResponse,
 } from "../../types";
 
 interface EmployeeState {

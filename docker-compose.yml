@@ -1,0 +1,50 @@
+services:
+
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+
+    container_name: employee-task-backend
+
+    ports:
+      - "5000:5000"
+
+    env_file:
+      - ./server/.env
+
+    depends_on:
+      - mongodb
+
+    restart: unless-stopped
+
+
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+
+    container_name: employee-task-frontend
+
+    ports:
+      - "5173:80"
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
+
+
+  mongodb:
+    image: mongo:7
+
+    container_name: employee-task-mongodb
+
+    volumes:
+      - mongodb_data:/data/db
+
+    restart: unless-stopped
+
+
+volumes:
+  mongodb_data:
